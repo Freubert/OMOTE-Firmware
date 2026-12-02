@@ -69,7 +69,8 @@ void scene_start_sequence_wiiUFernseher(void) {
   sequence_add(TEUFEL_INPUT_OPT);
   if (on & DEVICE_TV) {
     // the projector ignores input commands until it has warmed up
-    sequence_wait(12000);
+    sequence_wait(20000);
+    sequence_add(PHILIPS_MUTE, 500);
   }
   sequence_add(PHILIPS_INPUT_HDMI_1);
 }
@@ -78,6 +79,7 @@ void scene_start_sequence_wiiUFernseher(void) {
 void scene_end_sequence_wiiUFernseher(void) {
   uint8_t off = scene_devicesToPowerOff(scene_name_wiiUFernseher);
   if (off & DEVICE_TV) {
+    sequence_add(PHILIPS_MUTE, 500);
     sequence_add(PHILIPS_POWER_OFF, 500);
   }
   if (off & DEVICE_TEUFEL) {

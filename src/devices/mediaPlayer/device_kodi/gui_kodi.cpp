@@ -13,14 +13,14 @@ struct ButtonDef {
 };
 
 static const ButtonDef buttons[] = {
-  {"Display info", &KODI_DISPLAY_INFO},
-  {"Process info", &KODI_PROCESS_INFO},
+  //{"Display info", &KODI_DISPLAY_INFO},
+  //{"Process info", &KODI_PROCESS_INFO},
   //{"Queue", &KODI_QUEUE},
-  {"Watched / unwatched", &KODI_WATCHED},
+  //{"Watched / unwatched", &KODI_WATCHED},
   //{"Switch player", &KODI_SWITCH_PLAYER},
   //{"Windowed / fullscreen", &KODI_WINDOWED},
-  {"Live TV: guide", &KODI_TV_GUIDE},
-  {"Live TV: channels", &KODI_TV_CHANNELS},
+  //{"Live TV: guide", &KODI_TV_GUIDE},
+  //{"Live TV: channels", &KODI_TV_CHANNELS},
   //{"Live TV: recordings", &KODI_TV_RECORDINGS},
   //{"Live TV: radio", &KODI_TV_RADIO},
   //{"Escape / exit fullscreen", &KODI_ESCAPE},

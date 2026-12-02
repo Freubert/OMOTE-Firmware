@@ -16,6 +16,7 @@
 #include "devices/projector/device_epsonProjector/gui_epsonProjector.h"
 #include "devices/AVreceiver/device_teufelSConcept/gui_teufelSConcept.h"
 #include "devices/AVreceiver/device_athenVS482/gui_athenVS482.h"
+#include "scenes/gui_sceneActions.h"
 
 uint16_t SCENE_FILMLEINWAND;
 uint16_t SCENE_FILMLEINWAND_FORCE;
@@ -77,6 +78,13 @@ void scene_start_sequence_filmLeinwand(void) {
 // Devices that the next scene needs as well stay on.
 void scene_end_sequence_filmLeinwand(void) {
   uint8_t off = scene_devicesToPowerOff(scene_name_filmLeinwand);
+  if (off & DEVICE_KODI) {
+    // stop playback, open the shutdown menu and confirm its first entry
+    sequence_addBle(KODI_STOP, 500);
+    sequence_addBle(KODI_SHUTDOWN_MENU, 1000);
+    sequence_addBle(KEYBOARD_SELECT, 500);
+    // sequence_wait(5000);
+  }
   if (off & DEVICE_EPSON) {
     sequence_add(EPSON_POWER_OFF, 500);
   }
@@ -89,16 +97,9 @@ void scene_end_sequence_filmLeinwand(void) {
     sequence_wait(5000);
     sequence_add(ATHEN_POWER_OFF, 500);
   }
-  // late, because the BLE connection can take long and must not delay the IR commands (also of the next scene)
-  if (off & DEVICE_KODI) {
-    // stop playback, open the shutdown menu and confirm its first entry
-    sequence_addBle(KODI_STOP, 500);
-    sequence_addBle(KODI_SHUTDOWN_MENU, 1000);
-    sequence_addBle(KEYBOARD_SELECT, 500);
-  }
 }
 
-t_gui_list scene_filmLeinwand_gui_list = {tabName_kodi, tabName_epsonProjector, tabName_teufelSConcept, tabName_athenVS482};
+t_gui_list scene_filmLeinwand_gui_list = {tabName_sceneActions, tabName_kodi, tabName_epsonProjector, tabName_teufelSConcept, tabName_athenVS482};
 
 void register_scene_filmLeinwand(void) {
   scene_setRequiredDevices(scene_name_filmLeinwand, DEVICE_EPSON | DEVICE_TEUFEL | DEVICE_ATHEN | DEVICE_KODI);

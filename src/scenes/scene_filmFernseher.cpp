@@ -71,6 +71,7 @@ void scene_start_sequence_filmFernseher(void) {
   if (on & DEVICE_TV) {
     // the TV ignores IR commands until it has booted
     sequence_wait(20000);
+    sequence_add(PHILIPS_MUTE, 500);
   }
   sequence_add(PHILIPS_INPUT_HDMI_1);
 }
@@ -78,7 +79,15 @@ void scene_start_sequence_filmFernseher(void) {
 // Devices that the next scene needs as well stay on.
 void scene_end_sequence_filmFernseher(void) {
   uint8_t off = scene_devicesToPowerOff(scene_name_filmFernseher);
+  if (off & DEVICE_KODI) {
+    // stop playback, open the shutdown menu and confirm its first entry
+    sequence_addBle(KODI_STOP, 500);
+    sequence_addBle(KODI_SHUTDOWN_MENU, 1000);
+    sequence_addBle(KEYBOARD_SELECT, 500);
+    // sequence_wait(5000);
+  }
   if (off & DEVICE_TV) {
+    sequence_add(PHILIPS_MUTE, 500);
     sequence_add(PHILIPS_POWER_OFF, 500);
   }
   if (off & DEVICE_TEUFEL) {
@@ -89,13 +98,6 @@ void scene_end_sequence_filmFernseher(void) {
     // the Athen does not react while the TV / projector is shutting down (HDMI handshake), so it goes last after a pause
     sequence_wait(5000);
     sequence_add(ATHEN_POWER_OFF, 500);
-  }
-  // late, because the BLE connection can take long and must not delay the IR commands (also of the next scene)
-  if (off & DEVICE_KODI) {
-    // stop playback, open the shutdown menu and confirm its first entry
-    sequence_addBle(KODI_STOP, 500);
-    sequence_addBle(KODI_SHUTDOWN_MENU, 1000);
-    sequence_addBle(KEYBOARD_SELECT, 500);
   }
 }
 

@@ -69,7 +69,8 @@ void scene_start_sequence_fernsehen(void) {
   sequence_add(TEUFEL_INPUT_OPT);
   if (on & DEVICE_TV) {
     // the TV ignores IR commands until it has booted
-    sequence_wait(12000);
+    sequence_wait(20000);
+    // sequence_add(PHILIPS_MUTE, 500);
   }
   sequence_add(PHILIPS_INPUT_TV);
 }
@@ -79,6 +80,7 @@ void scene_end_sequence_fernsehen(void) {
   uint8_t off = scene_devicesToPowerOff(scene_name_fernsehen);
   sequence_add(ATHEN_ARC, 500);
   if (off & DEVICE_TV) {
+    // sequence_add(PHILIPS_MUTE, 500);
     sequence_add(PHILIPS_POWER_OFF, 500);
   }
   if (off & DEVICE_TEUFEL) {

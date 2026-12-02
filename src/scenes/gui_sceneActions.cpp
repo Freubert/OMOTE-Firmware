@@ -36,8 +36,10 @@ struct ActionDef {
 
 static const ActionDef actions[] = {
   {"Kodi", &action_kodi},
-  {"Wii U", &action_wiiU},
-  {"Bildschirm aus", &action_screenOff},
+  {"Wii U", &action_wiiU}
+  #if (DEVICE_TV)
+    , {"Bildschirm aus", &action_screenOff},
+  #endif
 };
 
 static void button_clicked_event_cb(lv_event_t* e) {
