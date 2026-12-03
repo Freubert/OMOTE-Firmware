@@ -6,6 +6,7 @@
 #include "scenes/gui_deviceMenu.h"
 #include "scenes/scene__default.h"
 #include "applicationInternal/hardware/hardwarePresenter.h"
+#include "applicationInternal/scenes/sceneHandler.h"
 // devices
 #include "devices/TV/device_philipsTV/device_philipsTV.h"
 // guis
@@ -49,6 +50,7 @@ void scene_end_sequence_directDeviceControl(void) {
 void register_scene_directDeviceControl(void) {
   register_command(&SCENE_DIRECT_DEVICE_CONTROL, makeCommandData(SCENE, {scene_name_directDeviceControl}));
   register_command(&SCENE_DIRECT_DEVICE_CONTROL_FORCE, makeCommandData(SCENE, {scene_name_directDeviceControl, "FORCE"}));
+  setLabelActiveScene();
 
   register_scene(
     scene_name_directDeviceControl,

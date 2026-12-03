@@ -158,6 +158,27 @@ uint16_t get_command_long(std::string sceneName, char keyChar) {
 
 }
 
+// While set, the scene gui list of another scene (e.g. "Geräte") is shown, without making that scene the active scene
+static gui_list scene_gui_list_override = NULL;
+static std::string scene_override_name = "";
+
+std::string get_scene_name_for_keys() {
+  return (scene_gui_list_override != NULL) ? scene_override_name : gui_memoryOptimizer_getActiveSceneName();
+}
+
+void set_scene_gui_list_override(std::string sceneName) {
+  scene_gui_list_override = NULL;
+  scene_override_name = "";
+  if (registered_scenes.count(sceneName) > 0) {
+    scene_gui_list_override = registered_scenes.at(sceneName).this_gui_list;
+    scene_override_name = sceneName;
+  }
+}
+
+bool is_scene_gui_list_override_active() {
+  return scene_gui_list_override != NULL;
+}
+
 gui_list get_gui_list_withFallback(GUIlists gui_list) {
   try {
     // If gui_list == MAIN_GUI_LIST, then we want the main_gui_list, either if a scene is active or not.
@@ -168,6 +189,9 @@ gui_list get_gui_list_withFallback(GUIlists gui_list) {
 
     } else {
       #if (USE_SCENE_SPECIFIC_GUI_LIST != 0)
+        if (scene_gui_list_override != NULL) {
+          return scene_gui_list_override;
+        }
         // look if the active scene has a definition for a gui list
         if ((registered_scenes.count(gui_memoryOptimizer_getActiveSceneName()) > 0) && (registered_scenes.at(gui_memoryOptimizer_getActiveSceneName()).this_gui_list != NULL)) {
           omote_log_v("get_gui_list: will use gui_list from scene %s\r\n", gui_memoryOptimizer_getActiveSceneName().c_str());
@@ -194,6 +218,9 @@ gui_list get_gui_list_active_withFallback() {
 
 bool get_scene_has_gui_list(std::string sceneName) {
   try {
+    if (scene_gui_list_override != NULL) {
+      return true;
+    }
     // look if the scene is known
     if ((registered_scenes.count(sceneName) > 0)) {
       return (registered_scenes.at(sceneName).this_gui_list != NULL);

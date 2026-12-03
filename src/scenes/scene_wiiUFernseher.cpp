@@ -14,6 +14,7 @@
 #include "devices/TV/device_philipsTV/gui_philipsTV.h"
 #include "devices/AVreceiver/device_teufelSConcept/gui_teufelSConcept.h"
 #include "devices/AVreceiver/device_athenVS482/gui_athenVS482.h"
+#include "scenes/gui_sceneActions.h"
 
 uint16_t SCENE_WIIUFERNSEHER;
 uint16_t SCENE_WIIUFERNSEHER_FORCE;
@@ -70,7 +71,7 @@ void scene_start_sequence_wiiUFernseher(void) {
   if (on & DEVICE_TV) {
     // the projector ignores input commands until it has warmed up
     sequence_wait(20000);
-    sequence_add(PHILIPS_MUTE, 500);
+    // sequence_add(PHILIPS_MUTE, 500);
   }
   sequence_add(PHILIPS_INPUT_HDMI_1);
 }
@@ -79,7 +80,7 @@ void scene_start_sequence_wiiUFernseher(void) {
 void scene_end_sequence_wiiUFernseher(void) {
   uint8_t off = scene_devicesToPowerOff(scene_name_wiiUFernseher);
   if (off & DEVICE_TV) {
-    sequence_add(PHILIPS_MUTE, 500);
+    // sequence_add(PHILIPS_MUTE, 500);
     sequence_add(PHILIPS_POWER_OFF, 500);
   }
   if (off & DEVICE_TEUFEL) {
@@ -93,7 +94,7 @@ void scene_end_sequence_wiiUFernseher(void) {
   }
 }
 
-t_gui_list scene_wiiUFernseher_gui_list = {tabName_philipsTV, tabName_teufelSConcept, tabName_athenVS482};
+t_gui_list scene_wiiUFernseher_gui_list = {tabName_sceneActions, tabName_philipsTV, tabName_teufelSConcept, tabName_athenVS482};
 
 void register_scene_wiiUFernseher(void) {
   scene_setRequiredDevices(scene_name_wiiUFernseher, DEVICE_TV | DEVICE_TEUFEL | DEVICE_ATHEN);

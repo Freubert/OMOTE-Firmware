@@ -69,6 +69,51 @@ static bool sequence_bleReady(bool& skip) {
   return false;
 }
 
+static lv_obj_t* sequenceOverlay = NULL;
+
+// Opaque, clickable overlay on the top layer: hides all buttons and swallows all touches while a sequence runs
+static void sequence_showOverlay() {
+  if (sequenceOverlay != NULL) {
+    return;
+  }
+  sequenceOverlay = lv_obj_create(lv_layer_top());
+  lv_obj_set_size(sequenceOverlay, LV_PCT(100), LV_PCT(100));
+  lv_obj_set_pos(sequenceOverlay, 0, 0);
+  lv_obj_set_style_radius(sequenceOverlay, 0, LV_PART_MAIN);
+  lv_obj_set_style_border_width(sequenceOverlay, 0, LV_PART_MAIN);
+  lv_obj_set_style_bg_color(sequenceOverlay, lv_color_black(), LV_PART_MAIN);
+  lv_obj_set_style_bg_opa(sequenceOverlay, LV_OPA_COVER, LV_PART_MAIN);
+  lv_obj_clear_flag(sequenceOverlay, LV_OBJ_FLAG_SCROLLABLE);
+  lv_obj_add_flag(sequenceOverlay, LV_OBJ_FLAG_CLICKABLE);
+
+  lv_obj_t* content = lv_obj_create(sequenceOverlay);
+  lv_obj_remove_style_all(content);
+  lv_obj_set_size(content, LV_PCT(100), LV_SIZE_CONTENT);
+  lv_obj_center(content);
+  lv_obj_set_layout(content, LV_LAYOUT_FLEX);
+  lv_obj_set_flex_flow(content, LV_FLEX_FLOW_COLUMN);
+  lv_obj_set_flex_align(content, LV_FLEX_ALIGN_CENTER, LV_FLEX_ALIGN_CENTER, LV_FLEX_ALIGN_CENTER);
+  lv_obj_set_style_pad_row(content, 16, LV_PART_MAIN);
+  lv_obj_clear_flag(content, LV_OBJ_FLAG_CLICKABLE);
+
+  lv_obj_t* icon = lv_label_create(content);
+  lv_obj_set_style_text_font(icon, &lv_font_montserrat_24, LV_PART_MAIN);
+  lv_obj_set_style_text_color(icon, lv_color_white(), LV_PART_MAIN);
+  lv_label_set_text(icon, LV_SYMBOL_REFRESH);
+
+  lv_obj_t* text = lv_label_create(content);
+  lv_obj_set_style_text_color(text, lv_color_white(), LV_PART_MAIN);
+  lv_obj_set_style_text_align(text, LV_TEXT_ALIGN_CENTER, LV_PART_MAIN);
+  lv_label_set_text(text, "Umschalten\nbitte warten...");
+}
+
+static void sequence_hideOverlay() {
+  if (sequenceOverlay != NULL) {
+    lv_obj_del(sequenceOverlay);
+    sequenceOverlay = NULL;
+  }
+}
+
 static void sequence_timer_cb(lv_timer_t* timer) {
   setLastActivityTimestamp();
   if ((long)(millis() - sequenceNextStepAt) < 0) {
@@ -80,6 +125,7 @@ static void sequence_timer_cb(lv_timer_t* timer) {
     sequenceTimer = NULL;
     bleFailed = false;
     bleState = BLE_IDLE;
+    sequence_hideOverlay();
     setLabelActiveScene();
     return;
   }
@@ -104,6 +150,7 @@ static void sequence_timer_cb(lv_timer_t* timer) {
 static void sequence_ensureTimer() {
   if (sequenceTimer == NULL) {
     sequenceTimer = lv_timer_create(sequence_timer_cb, SEQUENCE_POLL_MS, NULL);
+    sequence_showOverlay();
   }
 }
 

@@ -5,7 +5,6 @@
 #include "applicationInternal/commandHandler.h"
 #include "scenes/gui_deviceMenu.h"
 #include "scenes/scene__default.h"
-#include "scenes/scene_directDeviceControl.h"
 
 // Full-width buttons only (touch x-axis is broken).
 // Back to the scene selection, the scene itself stays active

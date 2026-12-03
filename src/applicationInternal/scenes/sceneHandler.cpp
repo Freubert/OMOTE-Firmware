@@ -9,6 +9,7 @@
 #include "scenes/scene__default.h"
 #include "scenes/scene_devicePower.h"
 #include "scenes/scene_sequence.h"
+#include "scenes/scene_directDeviceControl.h"
 
 void setLabelActiveScene() {
   if ((SceneLabel != NULL) && sceneExists(gui_memoryOptimizer_getActiveSceneName())) {
@@ -39,8 +40,17 @@ void handleScene(uint16_t command, commandData commandData, std::string addition
   auto current = commandData.commandPayloads.begin();
   std::string scene_name = *current;
 
+  // --- "Geräte" is independent of the scenes: show its gui list, but keep the current scene active ---------------
+  if (scene_name == scene_name_directDeviceControl) {
+    omote_log_d("scene: will show device control guis, active scene stays %s\r\n", gui_memoryOptimizer_getActiveSceneName().c_str());
+    set_scene_gui_list_override(scene_name_directDeviceControl);
+    guis_doTabCreationAfterGUIlistChanged(SCENE_GUI_LIST);
+    return;
+  }
+
   // --- do not switch scene, but go to the first gui of the main_gui_list. ----------------
   if (scene_name == scene_name_selection) {
+    set_scene_gui_list_override("");
     omote_log_d("scene: will show first gui\r\n");
     showSpecificGUI(MAIN_GUI_LIST, main_gui_list.at(0));
     return;
@@ -115,6 +125,8 @@ void handleScene(uint16_t command, commandData commandData, std::string addition
   if (current != commandData.commandPayloads.end()) {
     isForcePayload = *current;
   }
+
+  set_scene_gui_list_override("");
 
   // check if we know the new scene
   if (!sceneExists(scene_name)) {

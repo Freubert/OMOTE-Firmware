@@ -48,6 +48,11 @@ uint16_t get_command_long(std::string sceneName, char keyChar);
 gui_list get_gui_list_withFallback(GUIlists gui_list);
 gui_list get_gui_list_active_withFallback();
 bool get_scene_has_gui_list(std::string sceneName);
+// show the scene gui list of the given scene without activating that scene; "" clears it
+void set_scene_gui_list_override(std::string sceneName);
+bool is_scene_gui_list_override_active();
+// scene whose key mapping applies: the override scene (e.g. "Geräte") if set, otherwise the active scene
+std::string get_scene_name_for_keys();
 uint16_t get_activate_scene_command(std::string sceneName);
 scene_list get_scenes_on_sceneSelectionGUI();
 void set_scenes_on_sceneSelectionGUI(t_scene_list a_scene_list);

@@ -78,7 +78,7 @@ void register_device_philipsTV() {
   register_command(&PHILIPS_CHANNEL_DOWN, makeCommandData(IR, {std::to_string(IR_PROTOCOL_RC5), "0x21"}));
   register_command(&PHILIPS_INPUT_EXTERNAL, makeCommandData(IR, {std::to_string(IR_PROTOCOL_RC5), "0x38"}));
   // Source: LIRC Philips LCD_TV_DISCRETE (discrete power/HDMI, converted from LIRC to IRremoteESP8266 RC5X layout) and Flipper-IRDB Philips_14GX8510 (guide).
-  register_command(&PHILIPS_POWER_ON, makeCommandData(IR, {std::to_string(IR_PROTOCOL_RC5), "0x3F"}));
+  register_command(&PHILIPS_POWER_ON, makeCommandData(IR, {std::to_string(IR_PROTOCOL_RC6), "0x1003F:20:0"}));
   register_command(&PHILIPS_POWER_OFF, makeCommandData(IR, {std::to_string(IR_PROTOCOL_RC6), "0x1003D:20:0"}));
   // Modern Philips TVs: RC6, address 0 (toggle bit fixed to 1).
   register_command(&PHILIPS_LEFT, makeCommandData(IR, {std::to_string(IR_PROTOCOL_RC6), "0x1005A:20:0"}));

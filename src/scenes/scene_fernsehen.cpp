@@ -14,6 +14,7 @@
 #include "devices/TV/device_philipsTV/gui_philipsTV.h"
 #include "devices/AVreceiver/device_teufelSConcept/gui_teufelSConcept.h"
 #include "devices/AVreceiver/device_athenVS482/gui_athenVS482.h"
+#include "scenes/gui_sceneActions.h"
 
 uint16_t SCENE_FERNSEHEN;
 uint16_t SCENE_FERNSEHEN_FORCE;
@@ -55,6 +56,10 @@ void scene_setKeys_fernsehen() {
 // Devices that were already on in the previous scene are not switched on again.
 void scene_start_sequence_fernsehen(void) {
   uint8_t on = scene_devicesToPowerOn(scene_name_fernsehen);
+  if (on & DEVICE_ATHEN) {
+    sequence_add(ATHEN_POWER_ON, 500);
+  }
+  sequence_add(ATHEN_ARC, 500);
   if (on & DEVICE_TV) {
     sequence_add(PHILIPS_POWER_ON, 500);
   }
@@ -62,10 +67,6 @@ void scene_start_sequence_fernsehen(void) {
     // the Teufel only has a toggle command
     sequence_add(TEUFEL_POWER, 500);
   }
-  if (on & DEVICE_ATHEN) {
-    sequence_add(ATHEN_POWER_ON, 500);
-  }
-  sequence_add(ATHEN_ARC, 500);
   sequence_add(TEUFEL_INPUT_OPT);
   if (on & DEVICE_TV) {
     // the TV ignores IR commands until it has booted
@@ -89,12 +90,12 @@ void scene_end_sequence_fernsehen(void) {
   }
   if (off & DEVICE_ATHEN) {
     // the Athen does not react while the TV / projector is shutting down (HDMI handshake), so it goes last after a pause
-    sequence_wait(5000);
+    sequence_wait(2000);
     sequence_add(ATHEN_POWER_OFF, 500);
   }
 }
 
-t_gui_list scene_fernsehen_gui_list = {tabName_philipsTV, tabName_teufelSConcept, tabName_athenVS482};
+t_gui_list scene_fernsehen_gui_list = {tabName_sceneActions, tabName_philipsTV, tabName_teufelSConcept, tabName_athenVS482};
 
 void register_scene_fernsehen(void) {
   scene_setRequiredDevices(scene_name_fernsehen, DEVICE_TV | DEVICE_TEUFEL | DEVICE_ATHEN);

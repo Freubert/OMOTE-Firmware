@@ -71,7 +71,7 @@ void scene_start_sequence_filmFernseher(void) {
   if (on & DEVICE_TV) {
     // the TV ignores IR commands until it has booted
     sequence_wait(20000);
-    sequence_add(PHILIPS_MUTE, 500);
+    // sequence_add(PHILIPS_MUTE, 500);
   }
   sequence_add(PHILIPS_INPUT_HDMI_1);
 }
@@ -87,7 +87,7 @@ void scene_end_sequence_filmFernseher(void) {
     // sequence_wait(5000);
   }
   if (off & DEVICE_TV) {
-    sequence_add(PHILIPS_MUTE, 500);
+    // sequence_add(PHILIPS_MUTE, 500);
     sequence_add(PHILIPS_POWER_OFF, 500);
   }
   if (off & DEVICE_TEUFEL) {
